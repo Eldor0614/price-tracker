@@ -1,8 +1,9 @@
 name: Scrape prices
 
+# Manual only: Investing.com answers HTTP 403 to datacenter IPs (GitHub runners included),
+# so the scheduled run happens on a local machine via Windows Task Scheduler (publish.ps1).
+# This workflow is kept as a reproducible diagnostic: on failure it uploads a screenshot and HTML.
 on:
-  schedule:
-    - cron: "0 3,7,11,15 * * 1-5"
   workflow_dispatch:
 
 permissions:
