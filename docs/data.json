@@ -1,0 +1,161 @@
+{
+  "generated_at_utc": "2026-12-19 07:29:13",
+  "latest": [
+    {
+      "fetched_at_utc": "2026-12-19 07:29:13",
+      "name": "Aluminium",
+      "currency": "USD",
+      "price": 2744.2,
+      "change": 18.35,
+      "change_pct": 0.67,
+      "market_state": "Closed",
+      "market_time": "18/12",
+      "stale_days": 1,
+      "status": "OK"
+    },
+    {
+      "fetched_at_utc": "2026-12-19 07:28:46",
+      "name": "PVC (DPVc1)",
+      "currency": "CNY",
+      "price": 4809.0,
+      "change": 10.0,
+      "change_pct": 0.21,
+      "market_state": "Closed",
+      "market_time": "07/03",
+      "stale_days": 287,
+      "status": "Stale"
+    }
+  ],
+  "history": [
+    {
+      "fetched_at_utc": "2026-12-19 07:29:13",
+      "name": "Aluminium",
+      "currency": "USD",
+      "price": 2744.2,
+      "change": 18.35,
+      "change_pct": 0.67,
+      "market_state": "Closed",
+      "market_time": "18/12"
+    },
+    {
+      "fetched_at_utc": "2026-12-19 07:28:46",
+      "name": "Aluminium",
+      "currency": "USD",
+      "price": 2744.2,
+      "change": 18.35,
+      "change_pct": 0.67,
+      "market_state": "Closed",
+      "market_time": "18/12"
+    },
+    {
+      "fetched_at_utc": "2026-12-19 07:28:46",
+      "name": "PVC (DPVc1)",
+      "currency": "CNY",
+      "price": 4809.0,
+      "change": 10.0,
+      "change_pct": 0.21,
+      "market_state": "Closed",
+      "market_time": "07/03"
+    },
+    {
+      "fetched_at_utc": "2026-12-19 07:13:22",
+      "name": "Aluminium",
+      "currency": "USD",
+      "price": 2744.2,
+      "change": 18.35,
+      "change_pct": 0.67,
+      "market_state": "Closed",
+      "market_time": "18/12"
+    },
+    {
+      "fetched_at_utc": "2026-12-19 07:13:22",
+      "name": "PVC (DPVc1)",
+      "currency": "CNY",
+      "price": 4809.0,
+      "change": 10.0,
+      "change_pct": 0.21,
+      "market_state": "Closed",
+      "market_time": "07/03"
+    },
+    {
+      "fetched_at_utc": "2026-12-19 07:12:40",
+      "name": "PVC (DPVc1)",
+      "currency": "CNY",
+      "price": 4809.0,
+      "change": 10.0,
+      "change_pct": 0.21,
+      "market_state": "Closed",
+      "market_time": "07/03"
+    },
+    {
+      "fetched_at_utc": "2026-12-19 07:12:39",
+      "name": "Aluminium",
+      "currency": "USD",
+      "price": 2744.2,
+      "change": 18.35,
+      "change_pct": 0.67,
+      "market_state": "Closed",
+      "market_time": "18/12"
+    },
+    {
+      "fetched_at_utc": "2026-12-19 07:10:04",
+      "name": "PVC (DPVc1)",
+      "currency": "CNY",
+      "price": 4809.0,
+      "change": 10.0,
+      "change_pct": 0.21,
+      "market_state": "Closed",
+      "market_time": "07/03"
+    },
+    {
+      "fetched_at_utc": "2026-12-19 07:10:03",
+      "name": "Aluminium",
+      "currency": "USD",
+      "price": 2744.2,
+      "change": 18.35,
+      "change_pct": 0.67,
+      "market_state": "Closed",
+      "market_time": "18/12"
+    },
+    {
+      "fetched_at_utc": "2026-12-19 06:56:06",
+      "name": "PVC (DPVc1)",
+      "currency": "CNY",
+      "price": 4809.0,
+      "change": 10.0,
+      "change_pct": 0.21,
+      "market_state": "Closed",
+      "market_time": "07/03"
+    },
+    {
+      "fetched_at_utc": "2026-12-19 06:56:05",
+      "name": "Aluminium",
+      "currency": "USD",
+      "price": 2744.2,
+      "change": 18.35,
+      "change_pct": 0.67,
+      "market_state": "Closed",
+      "market_time": "18/12"
+    },
+    {
+      "fetched_at_utc": "2026-12-19 06:55:47",
+      "name": "PVC (DPVc1)",
+      "currency": "CNY",
+      "price": 4809.0,
+      "change": 10.0,
+      "change_pct": 0.21,
+      "market_state": "Closed",
+      "market_time": "07/03"
+    },
+    {
+      "fetched_at_utc": "2026-12-19 06:55:46",
+      "name": "Aluminium",
+      "currency": "USD",
+      "price": 2744.2,
+      "change": 18.35,
+      "change_pct": 0.67,
+      "market_state": "Closed",
+      "market_time": "18/12"
+    }
+  ]
+}

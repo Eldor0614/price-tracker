@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Material Price Tracker</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📈</text></svg>">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  :root {
+    --green: #1e5631;
+    --green-light: #c6efce;
+    --up: #15803d;
+    --up-bg: #dcfce7;
+    --down: #b91c1c;
+    --down-bg: #fee2e2;
+    --gray: #6b7280;
+    --border: #e5e7eb;
+    --bg: #f6f8f7;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: #1f2937;
+  }
+  main { max-width: 1040px; margin: 0 auto; padding: 32px 20px 48px; }
+  header {
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 16px; flex-wrap: wrap; margin-bottom: 24px;
+  }
+  h1 { margin: 0; font-size: 28px; }
+  .section-title { font-size: 20px; margin: 0; }
+  .subtitle { color: var(--gray); margin-top: 6px; font-size: 14px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--green); color: #fff; text-decoration: none;
+    padding: 11px 20px; border-radius: 10px; font-weight: 600;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .08);
+  }
+  .btn:hover { filter: brightness(1.15); }
+  .cards {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 16px; margin-bottom: 32px;
+  }
+  .card {
+    background: #fff; border: 1px solid var(--border); border-radius: 14px;
+    padding: 20px; display: flex; flex-direction: column;
+  }
+  .card-head { display: flex; justify-content: space-between; align-items: baseline; }
+  .card-title { margin: 0; font-size: 16px; color: var(--gray); font-weight: 600; }
+  .source { font-size: 12px; color: var(--gray); text-decoration: none; }
+  .source:hover { color: var(--green); }
+  .price { font-size: 38px; font-weight: 700; margin-top: 10px; font-variant-numeric: tabular-nums; }
+  .currency { font-size: 16px; color: var(--gray); margin-left: 6px; font-weight: 600; }
+  .badge {
+    display: inline-block; margin-top: 6px; padding: 4px 10px; border-radius: 999px;
+    font-weight: 600; font-size: 14px; font-variant-numeric: tabular-nums;
+  }
+  .badge.up { color: var(--up); background: var(--up-bg); }
+  .badge.down { color: var(--down); background: var(--down-bg); }
+  .badge.flat { color: var(--gray); background: #f3f4f6; }
+  .chart-box { position: relative; height: 140px; margin-top: 16px; }
+  .meta { margin-top: 12px; font-size: 13px; color: var(--gray); }
+  .warning {
+    margin-top: 12px; background: #fff7e6; border: 1px solid #f5c26b;
+    color: #8a5a00; padding: 8px 10px; border-radius: 8px; font-size: 13px;
+  }
+  .toolbar {
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 12px; flex-wrap: wrap; margin-bottom: 12px;
+  }
+  .filters button {
+    border: 1px solid var(--border); background: #fff; padding: 6px 14px;
+    border-radius: 999px; cursor: pointer; font-size: 13px; margin-left: 6px;
+  }
+  .filters button.active { background: var(--green); color: #fff; border-color: var(--green); }
+  .table-wrap {
+    overflow-x: auto; background: #fff; border: 1px solid var(--border); border-radius: 14px;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th {
+    background: var(--green-light); color: var(--green); text-align: left;
+    padding: 10px 12px; white-space: nowrap;
+  }
+  td { padding: 10px 12px; border-top: 1px solid var(--border); white-space: nowrap; }
+  tbody tr:hover { background: #f9fafb; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  td.up { color: var(--up); font-weight: 600; }
+  td.down { color: var(--down); font-weight: 600; }
+  footer { margin-top: 24px; font-size: 12px; color: var(--gray); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>Material Price Tracker</h1>
+      <div class="subtitle">Last fetched: <strong id="last-fetched">—</strong></div>
+    </div>
+    <a class="btn" href="prices.xlsx" download>⬇ Download as Excel</a>
+  </header>
+
+  <section class="cards" id="cards"></section>
+
+  <div class="toolbar">
+    <h2 class="section-title">History</h2>
+    <div class="filters" id="filters"></div>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Fetched at (Tashkent)</th><th>Material</th><th class="num">Price</th>
+          <th class="num">Change</th><th class="num">Change %</th><th>Market</th>
+        </tr>
+      </thead>
+      <tbody id="history"></tbody>
+    </table>
+  </div>
+
+  <footer>Source: Investing.com · Updated automatically by GitHub Actions</footer>
+</main>
+
+<script>
+  const TIME_ZONE = "Asia/Tashkent";
+  const SOURCES = {
+    "Aluminium": "https://www.investing.com/commodities/aluminum",
+    "PVC (DPVc1)": "https://www.investing.com/commodities/pvc-com-futures",
+  };
+
+  let historyRows = [];
+  let activeFilter = "All";
+
+  function toDate(utcText) {
+    return new Date(utcText.replace(" ", "T") + "Z");
+  }
+
+  function formatTime(utcText) {
+    return toDate(utcText).toLocaleString("en-GB", {
+      timeZone: TIME_ZONE, dateStyle: "medium", timeStyle: "short",
+    });
+  }
+
+  function formatShortTime(utcText) {
+    return toDate(utcText).toLocaleString("en-GB", {
+      timeZone: TIME_ZONE, day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit",
+    });
+  }
+
+  function timeAgo(utcText) {
+    const minutes = Math.round((Date.now() - toDate(utcText)) / 60000);
+    if (minutes < 1) return "just now";
+    if (minutes < 60) return `${minutes} min ago`;
+    const hours = Math.round(minutes / 60);
+    if (hours < 24) return `${hours} h ago`;
+    return `${Math.round(hours / 24)} days ago`;
+  }
+
+  function formatNumber(value, signed = false) {
+    if (value === null || value === undefined) return "—";
+    const text = value.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    return signed && value > 0 ? "+" + text : text;
+  }
+
+  function trend(value) {
+    if (value > 0) return "up";
+    if (value < 0) return "down";
+    return "flat";
+  }
+
+  function arrow(value) {
+    if (value > 0) return "▲";
+    if (value < 0) return "▼";
+    return "•";
+  }
+
+  function renderCard(row, index) {
+    const warning = row.status === "Stale"
+      ? `<div class="warning">⚠ Source data is stale: last trade on ${row.market_time} (${row.stale_days} days ago)</div>`
+      : "";
+    return `
+      <article class="card">
+        <div class="card-head">
+          <h2 class="card-title">${row.name}</h2>
+          <a class="source" href="${SOURCES[row.name] || "#"}" target="_blank" rel="noopener">Investing.com ↗</a>
+        </div>
+        <div class="price">${formatNumber(row.price)}<span class="currency">${row.currency}</span></div>
+        <div>
+          <span class="badge ${trend(row.change)}">
+            ${arrow(row.change)} ${formatNumber(row.change, true)} (${formatNumber(row.change_pct, true)}%)
+          </span>
+        </div>
+        <div class="chart-box"><canvas id="chart-${index}"></canvas></div>
+        <div class="meta">Market: ${row.market_state} · last trade ${row.market_time}</div>
+        ${warning}
+      </article>`;
+  }
+
+  function drawChart(canvasId, row) {
+    if (typeof Chart === "undefined") return;
+    const points = historyRows.filter((r) => r.name === row.name).slice().reverse();
+    const color = row.change < 0 ? "#b91c1c" : "#15803d";
+    new Chart(document.getElementById(canvasId), {
+      type: "line",
+      data: {
+        labels: points.map((p) => formatShortTime(p.fetched_at_utc)),
+        datasets: [{
+          data: points.map((p) => p.price),
+          borderColor: color,
+          backgroundColor: color + "1a",
+          fill: true,
+          borderWidth: 2,
+          pointRadius: 0,
+          pointHoverRadius: 4,
+          tension: 0.3,
+        }],
+      },
+      options: {
+        maintainAspectRatio: false,
+        interaction: { mode: "index", intersect: false },
+        plugins: {
+          legend: { display: false },
+          tooltip: { callbacks: { label: (c) => `${formatNumber(c.parsed.y)} ${row.currency}` } },
+        },
+        scales: {
+          x: { display: false },
+          y: {
+            ticks: { maxTicksLimit: 4, callback: (v) => v.toLocaleString("en-US") },
+            grid: { color: "#f1f5f9" },
+          },
+        },
+      },
+    });
+  }
+
+  function renderHistoryRow(row) {
+    return `
+      <tr>
+        <td>${formatTime(row.fetched_at_utc)}</td>
+        <td>${row.name}</td>
+        <td class="num">${formatNumber(row.price)} ${row.currency}</td>
+        <td class="num ${trend(row.change)}">${arrow(row.change)} ${formatNumber(row.change, true)}</td>
+        <td class="num ${trend(row.change_pct)}">${formatNumber(row.change_pct, true)}%</td>
+        <td>${row.market_state} · ${row.market_time}</td>
+      </tr>`;
+  }
+
+  function renderHistory() {
+    const rows = activeFilter === "All"
+      ? historyRows
+      : historyRows.filter((r) => r.name === activeFilter);
+    document.getElementById("history").innerHTML = rows.map(renderHistoryRow).join("");
+  }
+
+  function renderFilters(names) {
+    const box = document.getElementById("filters");
+    box.innerHTML = ["All", ...names]
+      .map((name) => `<button data-name="${name}" class="${name === activeFilter ? "active" : ""}">${name}</button>`)
+      .join("");
+    box.querySelectorAll("button").forEach((button) => {
+      button.addEventListener("click", () => {
+        activeFilter = button.dataset.name;
+        renderFilters(names);
+        renderHistory();
+      });
+    });
+  }
+
+  async function load() {
+    const response = await fetch("data.json?t=" + Date.now());
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const data = await response.json();
+    historyRows = data.history;
+
+    document.getElementById("last-fetched").textContent =
+      `${formatTime(data.generated_at_utc)} (Tashkent) · ${timeAgo(data.generated_at_utc)}`;
+    document.getElementById("cards").innerHTML = data.latest.map(renderCard).join("");
+    data.latest.forEach((row, index) => drawChart(`chart-${index}`, row));
+    renderFilters(data.latest.map((row) => row.name));
+    renderHistory();
+  }
+
+  load().catch(() => {
+    document.getElementById("cards").innerHTML =
+      '<div class="warning">Could not load data.json</div>';
+  });
+</script>
+</body>
+</html>
