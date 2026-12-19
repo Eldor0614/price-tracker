@@ -1,8 +1,8 @@
 {
-  "generated_at_utc": "2026-12-19 07:29:13",
+  "generated_at_utc": "2026-12-19 09:47:34",
   "latest": [
     {
-      "fetched_at_utc": "2026-12-19 07:29:13",
+      "fetched_at_utc": "2026-12-19 09:47:34",
       "name": "Aluminium",
       "currency": "USD",
       "price": 2744.2,
@@ -27,6 +27,16 @@
     }
   ],
   "history": [
+    {
+      "fetched_at_utc": "2026-12-19 09:47:34",
+      "name": "Aluminium",
+      "currency": "USD",
+      "price": 2744.2,
+      "change": 18.35,
+      "change_pct": 0.67,
+      "market_state": "Closed",
+      "market_time": "18/12"
+    },
     {
       "fetched_at_utc": "2026-12-19 07:29:13",
       "name": "Aluminium",
