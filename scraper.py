@@ -1,20 +1,29 @@
 import os
 import time
-from datetime import datetime, timezone
+from datetime import UTC, datetime
+from pathlib import Path
 
 from selenium import webdriver
 from selenium.common.exceptions import TimeoutException
 from selenium.webdriver.common.by import By
-from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
+from selenium.webdriver.support.ui import WebDriverWait
 
 from storage import append_history, export_excel, export_json, load_history
 
 INSTRUMENTS = [
-    {"name": "Aluminium", "currency": "USD",
-     "url": "https://www.investing.com/commodities/aluminum"},
-    {"name": "PVC (DPVc1)", "currency": "CNY",
-     "url": "https://www.investing.com/commodities/pvc-com-futures"},
+    {
+        "name": "Aluminium",
+        "slug": "aluminium",
+        "currency": "USD",
+        "url": "https://www.investing.com/commodities/aluminum",
+    },
+    {
+        "name": "PVC (DPVc1)",
+        "slug": "pvc",
+        "currency": "CNY",
+        "url": "https://www.investing.com/commodities/pvc-com-futures",
+    },
 ]
 
 HEADER = '[data-test="instrument-header-details"]'
@@ -28,6 +37,8 @@ FIELDS = {
 
 NUMERIC_FIELDS = {"price", "change", "change_pct"}
 PAUSE_SECONDS = 5
+BLOCK_MARKERS = ("just a moment", "attention required", "access denied")
+DEBUG_DIR = Path(__file__).parent / "debug"
 
 
 def to_number(text):
@@ -58,8 +69,18 @@ def build_driver():
     return webdriver.Chrome(options=options)
 
 
+def save_debug(driver, instrument):
+    DEBUG_DIR.mkdir(exist_ok=True)
+    driver.save_screenshot(str(DEBUG_DIR / f"{instrument['slug']}.png"))
+    (DEBUG_DIR / f"{instrument['slug']}.html").write_text(
+        driver.page_source, encoding="utf-8"
+    )
+
+
 def read_field(driver, data_test):
-    elements = driver.find_elements(By.CSS_SELECTOR, f'{HEADER} [data-test="{data_test}"]')
+    elements = driver.find_elements(
+        By.CSS_SELECTOR, f'{HEADER} [data-test="{data_test}"]'
+    )
     return elements[0].text.strip() if elements else None
 
 
@@ -72,14 +93,17 @@ def scrape_instrument(driver, instrument):
             )
         )
     except TimeoutException:
-        if "just a moment" in driver.title.lower():
-            raise RuntimeError("Blocked by Cloudflare bot check")
-        raise
+        title = driver.title
+        save_debug(driver, instrument)
+        if any(marker in title.lower() for marker in BLOCK_MARKERS):
+            raise RuntimeError(f"Blocked by Cloudflare (page title: {title!r})")
+        raise RuntimeError(f"Price element not found (page title: {title!r})")
+
     row = {"name": instrument["name"], "currency": instrument["currency"]}
     for key, data_test in FIELDS.items():
         value = read_field(driver, data_test)
         row[key] = to_number(value) if key in NUMERIC_FIELDS else value
-    row["fetched_at_utc"] = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
+    row["fetched_at_utc"] = datetime.now(UTC).strftime("%Y-%m-%d %H:%M:%S")
     return row
 
 
