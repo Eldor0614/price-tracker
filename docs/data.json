@@ -1,16 +1,16 @@
 {
-  "generated_at_utc": "2026-12-21 11:00:55",
+  "generated_at_utc": "2026-12-22 05:23:51",
   "latest": [
     {
-      "fetched_at_utc": "2026-12-21 11:00:55",
+      "fetched_at_utc": "2026-12-22 05:23:51",
       "name": "Aluminium",
       "currency": "USD",
-      "price": 2713.0,
-      "change": -31.2,
-      "change_pct": -1.14,
-      "market_state": "Real-time Data",
-      "market_time": "15:48:03",
-      "stale_days": 0,
+      "price": 2715.75,
+      "change": -28.45,
+      "change_pct": -1.04,
+      "market_state": "Closed",
+      "market_time": "21/12",
+      "stale_days": 1,
       "status": "OK"
     },
     {
@@ -27,6 +27,16 @@
     }
   ],
   "history": [
+    {
+      "fetched_at_utc": "2026-12-22 05:23:51",
+      "name": "Aluminium",
+      "currency": "USD",
+      "price": 2715.75,
+      "change": -28.45,
+      "change_pct": -1.04,
+      "market_state": "Closed",
+      "market_time": "21/12"
+    },
     {
       "fetched_at_utc": "2026-12-21 11:00:55",
       "name": "Aluminium",
@@ -69,26 +79,16 @@
     },
     {
       "fetched_at_utc": "2026-12-19 07:28:46",
-      "name": "Aluminium",
-      "currency": "USD",
-      "price": 2744.2,
-      "change": 18.35,
-      "change_pct": 0.67,
+      "name": "PVC (DPVc1)",
+      "currency": "CNY",
+      "price": 4809.0,
+      "change": 10.0,
+      "change_pct": 0.21,
       "market_state": "Closed",
-      "market_time": "18/12"
+      "market_time": "07/03"
     },
     {
       "fetched_at_utc": "2026-12-19 07:28:46",
-      "name": "PVC (DPVc1)",
-      "currency": "CNY",
-      "price": 4809.0,
-      "change": 10.0,
-      "change_pct": 0.21,
-      "market_state": "Closed",
-      "market_time": "07/03"
-    },
-    {
-      "fetched_at_utc": "2026-12-19 07:13:22",
       "name": "Aluminium",
       "currency": "USD",
       "price": 2744.2,
@@ -106,6 +106,16 @@
       "change_pct": 0.21,
       "market_state": "Closed",
       "market_time": "07/03"
+    },
+    {
+      "fetched_at_utc": "2026-12-19 07:13:22",
+      "name": "Aluminium",
+      "currency": "USD",
+      "price": 2744.2,
+      "change": 18.35,
+      "change_pct": 0.67,
+      "market_state": "Closed",
+      "market_time": "18/12"
     },
     {
       "fetched_at_utc": "2026-12-19 07:12:40",

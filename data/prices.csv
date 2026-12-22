@@ -15,3 +15,4 @@ fetched_at_utc,name,currency,price,change,change_pct,market_state,market_time
 2026-12-19 09:47:34,Aluminium,USD,2744.2,18.35,0.67,Closed,18/12
 2026-12-21 03:02:56,Aluminium,USD,2744.2,18.35,0.67,Closed,18/12
 2026-12-21 11:00:55,Aluminium,USD,2713.0,-31.2,-1.14,Real-time Data,15:48:03
+2026-12-22 05:23:51,Aluminium,USD,2715.75,-28.45,-1.04,Closed,21/12
